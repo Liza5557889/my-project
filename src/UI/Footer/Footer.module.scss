@@ -1,0 +1,31 @@
+    .footer {
+    margin-top: 40px;
+    padding: 24px 40px;
+    background: #f8f9fa;
+    border-top: 2px solid #eee;
+    }
+
+    .content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    }
+
+    .links {
+    display: flex;
+    gap: 24px;
+
+    a {
+        text-decoration: none;
+        color: #666;
+        font-size: 14px;
+
+        &:hover {
+        color: #007bff;
+        }
+    }
+    }
