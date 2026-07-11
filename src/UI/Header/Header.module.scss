@@ -1,0 +1,80 @@
+    .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: white;
+    border-bottom: 2px solid #eee;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #007bff;
+    text-decoration: none;
+    }
+
+    .nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    }
+
+    .nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+    }
+
+    .nav a:hover {
+    color: #007bff;
+    }
+
+    .cart {
+    background: #007bff;
+    color: white !important;
+    padding: 8px 16px;
+    border-radius: 20px;
+    }
+
+    .cart:hover {
+    background: #0056b3 !important;
+    }
+
+    .authLink {
+    padding: 6px 16px;
+    border-radius: 6px;
+    background: #e9ecef;
+    transition: background 0.3s;
+    }
+
+    .authLink:hover {
+    background: #dee2e6 !important;
+    color: #007bff !important;
+    }
+
+    .userEmail {
+    font-size: 14px;
+    color: #555;
+    padding: 4px 12px;
+    background: #f1f3f5;
+    border-radius: 20px;
+    }
+
+    .logoutBtn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+    }
+
+    .logoutBtn:hover {
+    background: #c82333;
+    }
