@@ -5,21 +5,20 @@
 
     export const Header = () => {
     const { user, isAuthenticated, logout } = useAuthStore();
-    // 👇 Подписываемся на массив items (при изменении — компонент перерисовывается)
     const items = useCartStore((state) => state.items);
     const totalItems = items.reduce((total, item) => total + item.quantity, 0);
 
     return (
         <header className={styles.header}>
         <Link to="/" className={styles.logo}>
-            🛒 Мой магазин
+            ShopSpot
         </Link>
 
         <nav className={styles.nav}>
             <Link to="/">Главная</Link>
             <Link to="/catalog">Каталог</Link>
             <Link to="/cart" className={styles.cart}>
-            🛒 Корзина ({totalItems})
+            Корзина ({totalItems})
             </Link>
 
             {isAuthenticated() ? (

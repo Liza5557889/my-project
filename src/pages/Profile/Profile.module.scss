@@ -1,17 +1,50 @@
     .profile {
-    padding: 40px;
+    padding: 40px 20px;
     max-width: 500px;
     margin: 0 auto;
     }
 
+    .title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    margin-bottom: 30px;
+    }
+
     .card {
     background: white;
-    padding: 24px;
+    padding: 30px 24px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    
-    p {
-        margin: 12px 0;
-        font-size: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
     }
+
+    .field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+
+    &:last-of-type {
+        border-bottom: none;
+    }
+    }
+
+    .label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #888;
+    }
+
+    .value {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    }
+
+    .logoutBtn {
+    width: 100%;
+    margin-top: 20px;
     }

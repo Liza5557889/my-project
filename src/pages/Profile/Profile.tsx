@@ -7,11 +7,19 @@
 
     return (
         <div className={styles.profile}>
-        <h1>👤 Профиль пользователя</h1>
+        <h1 className={styles.title}>Профиль пользователя</h1>
         <div className={styles.card}>
-            <p><strong>Email:</strong> {user?.email}</p>
-            <p><strong>Роль:</strong> {user?.role === 'admin' ? 'Администратор' : 'Пользователь'}</p>
-            <Button variant="secondary" onClick={logout}>
+            <div className={styles.field}>
+            <span className={styles.label}>Email</span>
+            <span className={styles.value}>{user?.email}</span>
+            </div>
+            <div className={styles.field}>
+            <span className={styles.label}>Роль</span>
+            <span className={styles.value}>
+                {user?.role === 'admin' ? 'Администратор' : 'Пользователь'}
+            </span>
+            </div>
+            <Button variant="secondary" onClick={logout} className={styles.logoutBtn}>
             Выйти
             </Button>
         </div>
