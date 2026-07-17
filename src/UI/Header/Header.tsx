@@ -1,13 +1,13 @@
     import { Link } from 'react-router-dom';
     import { useAuthStore } from '../../app/store/authStore';
+    import { useCartStore } from '../../app/store/cartStore';
     import styles from './Header.module.scss';
 
-    interface HeaderProps {
-    cartCount?: number;
-    }
-
-    export const Header = ({ cartCount = 0 }: HeaderProps) => {
+    export const Header = () => {
     const { user, isAuthenticated, logout } = useAuthStore();
+    // 👇 Подписываемся на массив items (при изменении — компонент перерисовывается)
+    const items = useCartStore((state) => state.items);
+    const totalItems = items.reduce((total, item) => total + item.quantity, 0);
 
     return (
         <header className={styles.header}>
@@ -18,12 +18,10 @@
         <nav className={styles.nav}>
             <Link to="/">Главная</Link>
             <Link to="/catalog">Каталог</Link>
-            <Link to="/about">О нас</Link>
             <Link to="/cart" className={styles.cart}>
-            🛒 Корзина ({cartCount})
+            🛒 Корзина ({totalItems})
             </Link>
 
-            {/* 👇 Блок авторизации */}
             {isAuthenticated() ? (
             <>
                 <span className={styles.userEmail}>{user?.email}</span>

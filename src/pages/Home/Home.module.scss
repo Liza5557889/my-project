@@ -1,15 +1,145 @@
     .home {
-    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    }
+
+    // баннер
+    .hero {
+    background: linear-gradient(135deg, #007bff, #00bfff);
+    color: white;
+    border-radius: 16px;
+    padding: 60px 40px;
     text-align: center;
-    
+    margin-bottom: 50px;
+
     h1 {
-        font-size: 36px;
-        margin-bottom: 20px;
+        font-size: 42px;
+        margin-bottom: 16px;
+        color: white;
+    }
+
+    p {
+        font-size: 18px;
+        margin-bottom: 24px;
+        opacity: 0.9;
+    }
+
+    a {
+        text-decoration: none;
+    }
+    }
+
+    // Категории
+    .categories {
+    margin-bottom: 50px;
+
+    h2 {
+        font-size: 28px;
+        text-align: center;
+        margin-bottom: 24px;
         color: #333;
     }
-    
+    }
+
+    .categoryGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    }
+
+    .categoryCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 12px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .icon {
+        font-size: 32px;
+    }
+
+    span {
+        font-size: 14px;
+        font-weight: 500;
+    }
+    }
+
+    // Преимущества
+    .features {
+    margin-bottom: 50px;
+
+    h2 {
+        font-size: 28px;
+        text-align: center;
+        margin-bottom: 24px;
+        color: #333;
+    }
+    }
+
+    .featureGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    }
+
+    .featureCard {
+    text-align: center;
+    padding: 24px;
+    background: #f8f9fa;
+    border-radius: 12px;
+
+    .icon {
+        font-size: 40px;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    h3 {
+        font-size: 18px;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    p {
+        font-size: 14px;
+        color: #666;
+    }
+    }
+
+    // Призыв к действию
+    .cta {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 16px;
+    margin-bottom: 40px;
+
+    h2 {
+        font-size: 32px;
+        color: #333;
+        margin-bottom: 12px;
+    }
+
     p {
         font-size: 18px;
         color: #666;
+        margin-bottom: 24px;
+    }
+
+    a {
+        text-decoration: none;
     }
     }

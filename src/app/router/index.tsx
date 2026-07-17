@@ -1,6 +1,7 @@
     import { createBrowserRouter } from 'react-router-dom';
     import { Home } from '../../pages/Home/Home';
-    import { Catalog } from '../../pages/Catalog/Catalog'; 
+    import { Catalog } from '../../pages/Catalog/Catalog';
+    import { Cart } from '../../pages/Cart/Cart';  
     import { Login } from '../../pages/Login/Login';
     import { Register } from '../../pages/Register/Register';
     import { Profile } from '../../pages/Profile/Profile';
@@ -14,7 +15,8 @@
         element: <MainLayout />,
         children: [
         { index: true, element: <Home /> },
-        { path: 'catalog', element: <Catalog /> }, 
+        { path: 'catalog', element: <Catalog /> },
+        { path: 'cart', element: <Cart /> },  
         { 
             path: 'profile', 
             element: <ProtectedRoute><Profile /></ProtectedRoute> 
