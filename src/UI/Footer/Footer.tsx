@@ -4,7 +4,7 @@
     return (
         <footer className={styles.footer}>
         <div className={styles.content}>
-            <p>© 2026 ShopSpot. Все права защищены.</p>
+            <p>© 2026 TechApple. Все права защищены.</p>
             <div className={styles.links}>
             <a href="#">Политика конфиденциальности</a>
             <a href="#">Контакты</a>

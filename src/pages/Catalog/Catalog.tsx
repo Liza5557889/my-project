@@ -1,4 +1,5 @@
     import { useState, useEffect, useMemo } from 'react';
+    import { useSearchParams } from 'react-router-dom';
     import { Card } from '../../UI/Card/Card';
     import { Button } from '../../UI/Button/Button';
     import { useCartStore } from '../../app/store/cartStore';
@@ -17,125 +18,185 @@
     }
 
     export const Catalog = () => {
+    const [searchParams, setSearchParams] = useSearchParams();
+    const categoryFromUrl = searchParams.get('category') || 'all';
+    
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
-    const [selectedCategory, setSelectedCategory] = useState('all');
+    const [selectedCategory, setSelectedCategory] = useState(categoryFromUrl);
     const [sortBy, setSortBy] = useState('popular');
     const [toastMessage, setToastMessage] = useState<string | null>(null);
     const addItem = useCartStore(state => state.addItem);
 
     useEffect(() => {
         const mockProducts: Product[] = [
-        // Смартфоны
+        // iPhone
         {
             id: 1,
-            name: 'iPhone 15 Pro',
-            price: 99990,
-            image: 'https://avatars.mds.yandex.net/i?id=d9f7088aaa4848683440e84fd5c2b4941c573873-5287388-images-thumbs&n=13',
-            description: 'Флагманский смартфон Apple',
-            category: 'phones',
-            discount: 10,
+            name: 'iPhone 16 Pro',
+            price: 129990,
+            image: 'https://avatars.mds.yandex.net/i?id=48ac29e07486265373f68f1324b1452dcd10a2e7-12799296-images-thumbs&n=13',
+            description: 'Флагманский смартфон Apple с титановым корпусом',
+            category: 'iphone',
             isNew: true,
+            discount: 10,
         },
         {
             id: 2,
-            name: 'Samsung Galaxy S24',
-            price: 84990,
-            image: 'https://avatars.mds.yandex.net/i?id=7fa349ac26a6b7b0fc97c945e12aec879e43e2e4-4809769-images-thumbs&n=13',
-            description: 'Мощный Android-смартфон',
-            category: 'phones',
-            discount: 5,
+            name: 'iPhone 16',
+            price: 99990,
+            image: 'https://avatars.mds.yandex.net/i?id=ca3f5786314e6925b404483b684ee968b10365dd-5859794-images-thumbs&n=13',
+            description: 'Мощный смартфон с улучшенной камерой',
+            category: 'iphone',
         },
-        // Ноутбуки
         {
             id: 3,
-            name: 'MacBook Pro 16',
-            price: 199990,
-            image: 'https://avatars.mds.yandex.net/i?id=5a3a44c505a2ba7622abc5502942210b60101f87-5351814-images-thumbs&n=13',
-            description: 'Мощный ноутбук для профессионалов',
-            category: 'laptops',
+            name: 'iPhone 15 Pro',
+            price: 109990,
+            image: 'https://avatars.mds.yandex.net/i?id=1556f8366f25731388ce790442ec68b1ad4fb9c4-7758812-images-thumbs&n=13',
+            description: 'Профессиональный смартфон с динамическим островом',
+            category: 'iphone',
             discount: 15,
         },
+        
+        // Mac
         {
             id: 4,
-            name: 'Dell XPS 15',
-            price: 159990,
-            image: 'https://avatars.mds.yandex.net/i?id=af6022ae4ea5f8b728912a3242089ed081f3320a-12502489-images-thumbs&n=13',
-            description: 'Идеальный ноутбук для работы',
-            category: 'laptops',
-        },
-        // Наушники
-        {
-            id: 5,
-            name: 'AirPods Pro 2',
-            price: 24990,
-            image: 'https://avatars.mds.yandex.net/i?id=cbde559a7eb42ec511fe45372976d5c7400c82fd-10649741-images-thumbs&n=13',
-            description: 'Беспроводные наушники с шумоподавлением',
-            category: 'headphones',
-            discount: 20,
-        },
-        {
-            id: 6,
-            name: 'Sony WH-1000XM5',
-            price: 29990,
-            image: 'https://avatars.mds.yandex.net/i?id=8b0fa6ca86b43e4fa901789811fbe622e98d7595-5233076-images-thumbs&n=13',
-            description: 'Лучшие наушники с шумоподавлением',
-            category: 'headphones',
-        },
-        // Часы
-        {
-            id: 7,
-            name: 'Apple Watch Ultra 2',
-            price: 79990,
-            image: 'https://avatars.mds.yandex.net/i?id=c74e7de9e3f1fc7717877fd70fc5fadfbac0d661-12614240-images-thumbs&n=13',
-            description: 'Умные часы для экстремалов',
-            category: 'watches',
-            discount: 10,
+            name: 'MacBook Pro 16"',
+            price: 259990,
+            image: 'https://avatars.mds.yandex.net/i?id=83bad124eea120e84e6eb40324f95c47bb9be93c-4012459-images-thumbs&n=13',
+            description: 'Профессиональный ноутбук на чипе M3 Max',
+            category: 'mac',
             isNew: true,
         },
         {
-            id: 8,
-            name: 'Samsung Galaxy Watch 6',
-            price: 39990,
-            image: 'https://avatars.mds.yandex.net/i?id=154655244d844169ffb48459e6110c4b8d202216-8492330-images-thumbs&n=13',
-            description: 'Стильные умные часы',
-            category: 'watches',
-        },
-        // Планшеты
-        {
-            id: 9,
-            name: 'iPad Pro 12.9',
-            price: 99990,
-            image: 'https://avatars.mds.yandex.net/i?id=133fc80d63eb33089154255882c375c3e7097d55-9221149-images-thumbs&n=13',
-            description: 'Профессиональный планшет',
-            category: 'tablets',
+            id: 5,
+            name: 'MacBook Air 13"',
+            price: 149990,
+            image: 'https://avatars.mds.yandex.net/i?id=0404727603847d21a7c2789bf3f3fd01ee434aae-5235458-images-thumbs&n=13',
+            description: 'Лёгкий и мощный ноутбук на чипе M3',
+            category: 'mac',
             discount: 10,
         },
         {
-            id: 10,
-            name: 'Samsung Galaxy Tab S9',
-            price: 79990,
-            image: 'https://avatars.mds.yandex.net/i?id=2442ae68e94735cae5a5740a711698495c48cfee-6550908-images-thumbs&n=13',
-            description: 'Мощный Android-планшет',
-            category: 'tablets',
+            id: 6,
+            name: 'iMac 24"',
+            price: 189990,
+            image: 'https://avatars.mds.yandex.net/i?id=48c244aa3cbbb6d222144ec08f6154dab9c37727-5883346-images-thumbs&n=13',
+            description: 'Стильный моноблок с чипом M3 в 7 цветах',
+            category: 'mac',
         },
-        // Аксессуары
+        
+        // AirPods
+        {
+            id: 7,
+            name: 'AirPods Pro 2',
+            price: 24990,
+            image: 'https://avatars.mds.yandex.net/i?id=f6a891dcd45ff89d9315d820332aa8a012ae4ab7-5436731-images-thumbs&n=13',
+            description: 'Беспроводные наушники с активным шумоподавлением',
+            category: 'airpods',
+            discount: 20,
+        },
+        {
+            id: 8,
+            name: 'AirPods Max',
+            price: 59990,
+            image: 'https://avatars.mds.yandex.net/i?id=804bf0ac9480607b0a43d0f2196b411326e3a91e-4034266-images-thumbs&n=13',
+            description: 'Полноразмерные наушники премиум-класса',
+            category: 'airpods',
+            isNew: true,
+        },
+        {
+            id: 9,
+            name: 'AirPods 4',
+            price: 15990,
+            image: 'https://avatars.mds.yandex.net/i?id=6128292c483ef03bfafb96c5e90420145ac3f5b8-4454238-images-thumbs&n=13',
+            description: 'Обновлённые беспроводные наушники',
+            category: 'airpods',
+        },
+        
+        // Watch
+        {
+            id: 10,
+            name: 'Apple Watch Ultra 2',
+            price: 89990,
+            image: 'https://avatars.mds.yandex.net/i?id=c74e7de9e3f1fc7717877fd70fc5fadfbac0d661-12614240-images-thumbs&n=13',
+            description: 'Умные часы для экстремальных условий',
+            category: 'watch',
+            isNew: true,
+            discount: 10,
+        },
         {
             id: 11,
-            name: 'Logitech G Pro X',
-            price: 15990,
-            image: 'https://avatars.mds.yandex.net/i?id=254f2d1d8e3b0e5294609769c7411d66e891be95-5878741-images-thumbs&n=13',
-            description: 'Игровая механическая клавиатура с подсветкой',
-            category: 'accessories',
-            discount: 25,
+            name: 'Apple Watch Series 10',
+            price: 49990,
+            image: 'https://cdn.dummyjson.com/product-images/14/thumbnail.jpg',
+            description: 'Классические умные часы с большим дисплеем',
+            category: 'watch',
         },
         {
             id: 12,
-            name: 'Мышь Logitech MX Master',
-            price: 7990,
-            image: 'https://avatars.mds.yandex.net/i?id=ffe33e9fc6223c89f9e81dc46102d8d504288934-11549747-images-thumbs&n=13',
-            description: 'Профессиональная мышь',
+            name: 'Apple Watch SE',
+            price: 29990,
+            image: 'https://cdn.dummyjson.com/product-images/15/thumbnail.jpg',
+            description: 'Доступные умные часы с основными функциями',
+            category: 'watch',
+            discount: 15,
+        },
+        
+        // iPad
+        {
+            id: 13,
+            name: 'iPad Pro 13"',
+            price: 119990,
+            image: 'https://cdn.dummyjson.com/product-images/16/thumbnail.jpg',
+            description: 'Профессиональный планшет с чипом M4',
+            category: 'ipad',
+            isNew: true,
+        },
+        {
+            id: 14,
+            name: 'iPad Air 11"',
+            price: 79990,
+            image: 'https://cdn.dummyjson.com/product-images/17/thumbnail.jpg',
+            description: 'Лёгкий и мощный планшет для учёбы и работы',
+            category: 'ipad',
+        },
+        {
+            id: 15,
+            name: 'iPad mini',
+            price: 59990,
+            image: 'https://cdn.dummyjson.com/product-images/18/thumbnail.jpg',
+            description: 'Компактный планшет для повседневных задач',
+            category: 'ipad',
+            discount: 10,
+        },
+        
+        // Аксессуары
+        {
+            id: 16,
+            name: 'Чехол MagSafe',
+            price: 4990,
+            image: 'https://cdn.dummyjson.com/product-images/19/thumbnail.jpg',
+            description: 'Оригинальный чехол с поддержкой MagSafe',
+            category: 'accessories',
+        },
+        {
+            id: 17,
+            name: 'Зарядный блок 20W',
+            price: 2990,
+            image: 'https://cdn.dummyjson.com/product-images/20/thumbnail.jpg',
+            description: 'Быстрая зарядка для всех устройств Apple',
+            category: 'accessories',
+            discount: 15,
+        },
+        {
+            id: 18,
+            name: 'Кабель USB-C',
+            price: 1990,
+            image: 'https://cdn.dummyjson.com/product-images/21/thumbnail.jpg',
+            description: 'Оригинальный кабель для зарядки и синхронизации',
             category: 'accessories',
         },
         ];
@@ -144,7 +205,13 @@
         setLoading(false);
     }, []);
 
-    // 👇 ИСПОЛЬЗУЕМ useMemo ДЛЯ ФИЛЬТРАЦИИ И СОРТИРОВКИ
+    // Фильтрация
+    useEffect(() => {
+        if (categoryFromUrl && categoryFromUrl !== 'all') {
+        setSelectedCategory(categoryFromUrl);
+        }
+    }, [categoryFromUrl]);
+
     const filteredProducts = useMemo(() => {
         let result = [...products];
 
@@ -188,13 +255,22 @@
 
     const categories = [
         { value: 'all', label: 'Все товары' },
-        { value: 'phones', label: 'Смартфоны' },
-        { value: 'laptops', label: 'Ноутбуки' },
-        { value: 'headphones', label: 'Наушники' },
-        { value: 'watches', label: 'Часы' },
-        { value: 'tablets', label: 'Планшеты' },
+        { value: 'iphone', label: 'iPhone' },
+        { value: 'mac', label: 'Mac' },
+        { value: 'airpods', label: 'AirPods' },
+        { value: 'watch', label: 'Watch' },
+        { value: 'ipad', label: 'iPad' },
         { value: 'accessories', label: 'Аксессуары' },
     ];
+
+    const handleCategoryChange = (category: string) => {
+        setSelectedCategory(category);
+        if (category === 'all') {
+        setSearchParams({});
+        } else {
+        setSearchParams({ category });
+        }
+    };
 
     if (loading) {
         return <div className={styles.loading}>Загрузка товаров...</div>;
@@ -218,7 +294,7 @@
             <div className={styles.filterControls}>
             <select
                 value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
+                onChange={(e) => handleCategoryChange(e.target.value)}
                 className={styles.select}
             >
                 {categories.map((cat) => (

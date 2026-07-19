@@ -2,16 +2,45 @@
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
     }
 
-    // баннер
+    // Баннер с фоновой картинкой
     .hero {
-    background: linear-gradient(135deg, #007bff, #00bfff);
-    color: white;
     border-radius: 16px;
-    padding: 60px 40px;
-    text-align: center;
+    padding: 80px 40px;
     margin-bottom: 50px;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    color: white;
+
+    // 👇 ФОНОВАЯ КАРТИНКА
+    background: url('https://avatars.mds.yandex.net/i?id=ecffda16cbdc34bacfb4d9383bc6a87f9b935f1a-9181123-images-thumbs&n=13') center/cover no-repeat;
+
+    // 👇 Тёмный overlay для читаемости текста
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1;
+    }
+
+    .heroContent {
+        position: relative;
+        z-index: 2;
+    }
 
     h1 {
         font-size: 42px;
@@ -31,120 +60,289 @@
     }
 
     // Категории
+    // Категории — увеличенные карточки
     .categories {
     margin-bottom: 50px;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
 
     h2 {
-        font-size: 28px;
+        font-size: 32px;
         text-align: center;
-        margin-bottom: 24px;
-        color: #333;
+        margin-bottom: 30px;
+        color: #1a1a1a;
     }
     }
 
     .categoryGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 24px;
+    width: 100%;
+    box-sizing: border-box;
+    justify-items: center;
     }
 
     .categoryCard {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    padding: 16px 12px;
+    gap: 12px;
+    padding: 24px 16px;
     background: white;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
     border: 1px solid #eee;
     text-decoration: none;
     color: #333;
     transition: all 0.3s ease;
+    width: 100%;
+    max-width: 160px;
+    box-sizing: border-box;
+    text-align: center;
 
     &:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transform: translateY(-6px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        border-color: #007aff;
     }
 
     .categoryImage {
-        width: 80px;
-        height: 80px;
+        width: 80px;  // 👈 увеличено с 60px
+        height: 80px; // 👈 увеличено с 60px
         object-fit: contain;
-        border-radius: 8px;
+        border-radius: 12px;
     }
 
     span {
-        font-size: 14px;
-        font-weight: 500;
-    }
-    }
-
-    // Преимущества - голубой фон
-    .features {
-    margin-bottom: 50px;
-
-    h2 {
-        font-size: 28px;
+        font-size: 16px; // 👈 увеличено с 13px
+        font-weight: 600;
         text-align: center;
-        margin-bottom: 24px;
-        color: #333;
+        color: #1a1a1a;
     }
     }
 
-    .featureGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 24px;
-    }
+    // Преимущества
+    // Преимущества — улучшенный дизайн
+.features {
+  margin-bottom: 50px;
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
 
-    .featureCard {
+  h2 {
+    font-size: 28px;
     text-align: center;
-    padding: 24px;
-    background: #e3f2fd; // 👈 светлый голубой фон
+    margin-bottom: 24px;
+    color: #333;
+  }
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  justify-items: center;
+}
+
+.featureCard {
+  text-align: center;
+  padding: 30px 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 260px;
+  box-sizing: border-box;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  // 👇 Иконка-заглушка (можно заменить на SVG или картинку)
+  &::before {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    background: linear-gradient(135deg, #007aff, #00bfff);
     border-radius: 12px;
-    border: 1px solid #bbdefb;
+    opacity: 0.1;
     transition: all 0.3s ease;
+  }
 
-    &:hover {
-        background: #bbdefb; // 👈 темнее при наведении
-        transform: translateY(-4px);
-        box-shadow: 0 8px 24px rgba(0, 123, 255, 0.15);
-    }
+  // 👇 Разные иконки для каждой карточки (через data-атрибут или классы)
+  &:nth-child(1)::before {
+    background: #007aff;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") no-repeat center;
+    mask-size: 24px;
+  }
+  &:nth-child(2)::before {
+    background: #34c759;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E") no-repeat center;
+    mask-size: 24px;
+  }
+  &:nth-child(3)::before {
+    background: #ff9500;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='4' width='22' height='16' rx='2' ry='2'/%3E%3Cline x1='1' y1='10' x2='23' y2='10'/%3E%3C/svg%3E") no-repeat center;
+    mask-size: 24px;
+  }
+  &:nth-child(4)::before {
+    background: #ff3b30;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 11.08V12a10 10 0 1 1-5.93-9.14'/%3E%3Cpolyline points='22 4 12 14.01 9 11.01'/%3E%3C/svg%3E") no-repeat center;
+    mask-size: 24px;
+  }
 
-    h3 {
-        font-size: 18px;
-        color: #0d47a1; // 👈 тёмно-синий текст
-        margin-bottom: 8px;
-    }
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    border-color: #007aff;
 
-    p {
-        font-size: 14px;
-        color: #1565c0; // 👈 синий текст
+    &::before {
+      transform: scale(1.1);
+      opacity: 0.2;
     }
-    }
+  }
+
+  h3 {
+    font-size: 17px;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+  }
+}
 
     // Призыв к действию
     .cta {
     text-align: center;
     padding: 50px 20px;
-    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
     border-radius: 16px;
     margin-bottom: 40px;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #1a1a1a, #333333);
+    color: white;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('https://avatars.mds.yandex.net/i?id=d74bc01f1a7ca2189110d656cacef70fc4e03e47-5222119-images-thumbs&n=13') center/cover no-repeat;
+        opacity: 0.3;
+        z-index: 0;
+    }
+
+    .ctaContent {
+        position: relative;
+        z-index: 1;
+    }
 
     h2 {
         font-size: 32px;
-        color: #333;
+        color: #ffffff;
         margin-bottom: 12px;
+        text-align: center;
     }
 
     p {
         font-size: 18px;
-        color: #666;
+        color: #cccccc;
         margin-bottom: 24px;
+        text-align: center;
     }
 
     a {
         text-decoration: none;
+        display: inline-block;
+    }
+    }
+
+    // Адаптивность
+    @media (max-width: 768px) {
+    .hero {
+        padding: 40px 20px;
+
+        h1 {
+        font-size: 28px;
+        }
+
+        p {
+        font-size: 16px;
+        }
+    }
+
+    .categoryGrid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .categoryCard {
+        max-width: 100%;
+        padding: 12px 8px;
+        
+        .categoryImage {
+        width: 40px;
+        height: 40px;
+        }
+        
+        span {
+        font-size: 12px;
+        }
+    }
+
+    .featureGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .featureCard {
+        padding: 14px 10px;
+        max-width: 100%;
+        
+        h3 {
+        font-size: 14px;
+        }
+        
+        p {
+        font-size: 12px;
+        }
+    }
+
+    .cta {
+        padding: 30px 16px;
+        
+        h2 {
+        font-size: 24px;
+        }
+        
+        p {
+        font-size: 16px;
+        }
+    }
+    }
+
+    @media (max-width: 480px) {
+    .categoryGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featureGrid {
+        grid-template-columns: 1fr;
     }
     }

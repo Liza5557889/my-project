@@ -17,6 +17,12 @@
       "email": "ivan@mail.ru",
       "password": "123456",
       "role": "user"
+    },
+    {
+      "id": 4,
+      "email": "elizavetalapina04@gmail.com",
+      "password": "TtU-F3B-k3q-xMy",
+      "role": "user"
     }
   ]
 }
